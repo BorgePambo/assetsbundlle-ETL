@@ -1,0 +1,15 @@
+resources:
+  pipelines:
+    pipeline_assetspipeline_etl:
+      name: ${bundle.name}-${bundle.target}
+      libraries:
+        - glob:
+            include: ../../src/pipeline-flow/transformations/**
+      schema: bronze
+      continuous: false
+      development: false
+      photon: true
+      channel: CURRENT
+      catalog: storecatalog
+      serverless: true
+      root_path: /Workspace/Users/borge.pambo71@gmail.com/assetsbundlle-ETL/storeproject/src/pipeline-flow
